@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Hello Full Stack</title>
+  </head>
+  <body>
+    <h1>Welcome to the Pipeline</h1>
+    <p>
+      Message from Database/Backend: <strong id="message">Loading...</strong>
+    </p>
+
+    <script>
+      // Fetch data from the Java Backend
+      fetch("/api/hello")
+        .then((response) => response.text())
+        .then((data) => (document.getElementById("message").innerText = data));
+    </script>
+  </body>
+</html>
