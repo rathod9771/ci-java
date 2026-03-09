@@ -7,14 +7,14 @@ pipeline {
     stages {
         stage('Build & Test') {
             agent {
-                docker { image 'eclipse-temurin:17-jdk' }
+                docker { image 'eclipse-temurin:17-jdk' args '-u root' }
             }
             steps {
 
                  // ADD THIS LINE FIRST: Grants execute permission to the wrapper
                 sh 'chmod +x mvnw'
 
-                sh './mvnw clean package -DskipTests'
+                sh './mvnw clean package -DskipTests -Dmaven.repo.local=.m2/repository'
             }
         }
         stage('Build Docker Image') {
