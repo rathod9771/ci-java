@@ -10,6 +10,10 @@ pipeline {
                 docker { image 'eclipse-temurin:17-jdk' }
             }
             steps {
+
+                 // ADD THIS LINE FIRST: Grants execute permission to the wrapper
+                sh 'chmod +x mvnw'
+
                 sh './mvnw clean package -DskipTests'
             }
         }
